@@ -18,3 +18,10 @@ button{pointer-events:auto;background:#15191ef2;color:white;border:1px solid #ff
 @media(max-width:700px),(max-height:560px){span,footer{display:none}main{bottom:2%}button{padding:7px;font-size:11px}h1{font-size:23px;margin:2px}}
 main:has(h1[hidden]){bottom:3%}
 main:has(h1[hidden]) + footer{display:none}
+#guide{position:absolute;right:4%;top:10%;background:#15191ecc;color:white}
+dialog{background:#13171e;color:white;border:1px solid #ffffff47;border-radius:20px;padding:26px;width:min(470px,94vw)}
+dialog::backdrop{background:#050910aa}
+dialog h2{margin:0;font-size:30px;font-style:italic}
+#stops{display:grid;grid-template-columns:1fr 1fr;margin:18px 0}
+#stops button{text-align:left}
+#stops button:last-child,#stops button:first-child{color:#caff51;background:#303836}

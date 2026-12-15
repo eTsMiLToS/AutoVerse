@@ -10,25 +10,34 @@ Alternativ im Projektordner `py -m http.server 8765` (Windows) oder
 Ein Browser mit WebGL 2 ist erforderlich. ES-Module benötigen einen lokalen
 Webserver. Alle Laufzeitdateien liegen im Repository.
 
-## Demo in einer Minute
+## Rundgang
 
-1. Mit WASD durch die Halle gehen und mit gedrückter linker Maustaste umsehen.
-2. Beim Vela S mit E die Außenansicht öffnen. Mit der Maus drehen und mit dem Rad zoomen.
-3. Eine Lackfarbe wählen. Auf Metallic klicken, um matte Oberflächen zu vergleichen.
-4. Mit F beide Türen öffnen. Mit C einsteigen und mit Q den Sitz wechseln.
-5. Mit C zurück zur Außenansicht, F zum Schließen und E oder Escape zum Aussteigen.
-6. Zum blauen Ion GT links oder zum Apex R mit Heckflügel rechts gehen. Jedes Auto behält seine Einstellungen bis zum Neuladen.
+![Eingang, Empfang, Autos und Galerie](docs/views.jpg)
+
+1. Mit **W** auf den Eingang zugehen. Die Glastüren öffnen automatisch. Mit WASD bewegen und mit gedrückter linker Maustaste umsehen.
+2. Links am Empfang **E** drücken. Der Manager zeigt einen kurzen Wegweiser. **M** öffnet die gleiche Zielauswahl von überall im Gehmodus.
+3. Im Erdgeschoss stehen je fünf Sportwagen links und rechts. An einen Wagen herangehen und **E** drücken. Außenansicht mit der Maus drehen und mit dem Rad zoomen.
+4. Eine Farbe und Metallic oder Matte wählen. Mit **F** beide Türen öffnen, mit **C** einsteigen und mit **Q** zwischen Fahrer und Beifahrer wechseln.
+5. Mit **C** zurück, mit **F** schließen und mit **E** oder **Escape** die Inspektion verlassen. Die Einstellungen bleiben pro Fahrzeug bis zum Neuladen erhalten.
+6. Am Ende des Mittelgangs führt eine beleuchtete Treppe auf die Galerie. Dort stehen zwei Formelwagen und zwei Sportmotorräder. Zum Ausblick über die Halle an die Glasbrüstung gehen und umdrehen oder mit **M** den Eintrag **Balcony** auswählen.
 
 ## Was passiert beim Rendern?
 
 - **main.js** steuert die Zustände Gehen, Außenansicht und Innenansicht. Die Kamera bewegt sich außen auf einer Kugel um das Fahrzeug. Innen wechselt das Vorzeichen des seitlichen Abstands. Die Gehposition bleibt separat gespeichert.
 - **shapes.js** verbindet benachbarte Punkte zweier Querschnitte mit je zwei Dreiecken. UV-Koordinaten ordnen der Oberfläche eine Textur zu. Normalen bestimmen den Lichteinfall.
-- **car.js** baut drei Varianten eines parametrischen Sportwagens. Die Front zeigt entlang der negativen X-Achse. Jede Tür hat eine eigene Gruppe mit Ursprung am Scharnier. Die Animation nähert die Drehung pro Frame dem Zielwinkel an. Die Zeitdifferenz fließt in die Berechnung ein.
+- **car.js** baut zehn Ausführungen in drei Grundformen eines parametrischen Sportwagens. Die Front zeigt entlang der negativen X-Achse. Jede Tür hat eine eigene Gruppe mit Ursprung am Scharnier. Die Animation nähert die Drehung pro Frame dem Zielwinkel an. Die Zeitdifferenz fließt in die Berechnung ein.
 - **gallery.js** erzeugt Architektur, Podeste, Schilder und eine Umgebungstextur für Reflexionen. Ein radialer Farbverlauf simuliert den Kontaktschatten. Höhere Rauheit streut die Reflexionen des Lacks.
+
+- **hall.js** baut Empfang, Schiebetüren, Etage und Treppe. Die Stufen sind einzelne Quader. Für die Kamera steigt die Höhe auf dem Treppenlauf kontinuierlich um sechs Meter an. Kollisionsgrenzen verhindern einen seitlichen Sprung zwischen den Stockwerken.
+- **motorsport.js** setzt die Ausstellungsstücke auf der Galerie aus geometrischen Grundkörpern zusammen.
 
 ## Umfang
 
-Stilisierte Eigenmodelle mit vereinfachtem Cockpit und rechteckigen Kollisionsbereichen. Eine Etage, keine Probefahrt. Die Bedienelemente sind für Desktop ausgelegt. Die Türen sind animiert, die Motorhauben fest.
+Stilisierte Eigenmodelle mit vereinfachtem Cockpit und rechteckigen Kollisionsbereichen. Zwei Etagen. Die zehn Sportwagen haben je zwei Sitzkameras. Die vier Motorsport-Exponate im Obergeschoss sind reine Schauobjekte. Der Manager bietet vorgegebene Informationen und Schnellnavigation. Keine Probefahrt. Die Bedienelemente sind für Desktop ausgelegt. Die Türen sind animiert, die Motorhauben fest.
+
+## Realistische Modelle
+
+[13 Sketchfab-Kandidaten mit Quellen und Prüfpunkten](MODELS.md). Es wurden keine dieser externen Fahrzeugdateien eingebunden.
 
 ## Quellen und Lizenz
 
@@ -40,7 +49,7 @@ Fahrzeuge, Felgen, Innenräume, Texturen, Typenschilder, Umgebung und Schatten w
 
 ## Browser-Test
 
-![Galerie, Türen, Fahrer- und Beifahrersitz](docs/views.jpg)
+
 
 Am 15.12.2026 mit Chromium 133 und SwiftShader getestet. Bei laufendem Server auf Port 8765 in einem zweiten Terminal ausführen:
 
@@ -48,6 +57,7 @@ Am 15.12.2026 mit Chromium 133 und SwiftShader getestet. Bei laufendem Server au
 python -m pip install playwright
 python -m playwright install chromium
 python smoke.py
+python tour.py
 ```
 
-Der Test öffnet die Inspektion, ändert Farbe und Material, bedient die Türen, wechselt die Sitze und geht aus dem Interaktionsbereich. Er prüft UI-Zustände und Browserfehler. Vier Screenshots zur Sichtkontrolle landen im temporären Verzeichnis.
+smoke.py prüft Eingang, Empfang, Fahrzeuginteraktion und Treppenauf- und -abstieg im Browser. Screenshots landen im temporären Verzeichnis. tour.py prüft zusätzlich die Auswahl, die Türsteuerung und beide Sitzzustände für alle zehn Wagen. Der zweite Test prüft UI-Zustände, keine Bildinhalte.

@@ -19,15 +19,6 @@ export function gallery(scene,cars){
   scene.add(sun)
   const wall=material(0x191d25), steel=material(0x333943,.38,.55)
   const strip=glow(0xf6faff), accent=glow(0xcaff51)
-  box(scene,wall,0,6,0,30,.2,18)
-  box(scene,wall,0,3,-9,30,6,.2)
-  box(scene,wall,0,3,9,30,6,.2)
-  for(const s of [-1,1]){
-    box(scene,steel,s*15,3,0,.2,6,18)
-    box(scene,strip,0,5.75,s*8.7,30,.06,.12)
-    box(scene,strip,0,.13,s*8.8,30,.04,.05)
-    for(let z=-8;z<=8;z++)box(scene,wall,s*14.75,3,z,.32,6,.16)
-  }
   const tiles=texture(ctx=>{
     ctx.fillStyle='#535864'
     ctx.fillRect(0,0,512,512)
@@ -36,8 +27,8 @@ export function gallery(scene,cars){
     ctx.strokeRect(0,0,512,512)
   })
   tiles.wrapS=tiles.wrapT=T.RepeatWrapping
-  tiles.repeat.set(15,9)
-  box(scene,material(0xffffff,.48,.28,{map:tiles}),0,-.06,0,30,.12,18)
+  tiles.repeat.set(17,32)
+  box(scene,material(0xffffff,.48,.28,{map:tiles}),0,-.06,0,34,.12,64)
   const shadow=texture(ctx=>{
     const g=ctx.createRadialGradient(256,256,40,256,256,255)
     g.addColorStop(0,'#000e')
@@ -46,7 +37,7 @@ export function gallery(scene,cars){
     ctx.fillRect(0,0,512,512)
   })
   cars.forEach(({root,name},i)=>{
-    const x=root.position.x
+    const {x,z}=root.position
     const sign=texture(ctx=>{
       ctx.fillStyle=['#243452','#44312d','#264441'][i]
       ctx.fillRect(0,0,1024,512)
@@ -60,16 +51,17 @@ export function gallery(scene,cars){
       }
       ctx.fillStyle='#caff51'
       ctx.font='bold 34px monospace'
-      ctx.fillText('0'+(i+1)+'   /   COLLECTION',70,178)
+      ctx.fillText(String(i+1).padStart(2,"0")+'   /   COLLECTION',70,178)
       ctx.fillStyle='white'
       ctx.font='italic bold 128px Arial'
       ctx.fillText(name.toUpperCase(),60,320)
     },1024,512)
-    mesh(scene,new T.PlaneGeometry(8,4),new T.MeshBasicMaterial({map:sign}),x,3,-8.84)
-    mesh(scene,new T.CylinderGeometry(3.38,3.42,.09,96),steel,x,.045,0)
-    for(const y of [.093,5.74]){
-      mesh(scene,new T.TorusGeometry(3.31,y>1?.067:.018,8,96),y>1?strip:accent,x,y,0).rotation.x=Math.PI/2
+    const panel=mesh(scene,new T.PlaneGeometry(7,3.5),new T.MeshBasicMaterial({map:sign}),Math.sign(x)*16.55,3,z)
+    panel.rotation.y=-Math.sign(x)*Math.PI/2
+    mesh(scene,new T.CylinderGeometry(3.38,3.42,.09,96),steel,x,.045,z)
+    for(const y of [.093,7.6]){
+      mesh(scene,new T.TorusGeometry(3.31,y>1?.067:.018,8,96),y>1?strip:accent,x,y,z).rotation.x=Math.PI/2
     }
-    mesh(scene,new T.PlaneGeometry(6.3,3.4),new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}),x,.098,0).rotation.x=-Math.PI/2
+    mesh(scene,new T.PlaneGeometry(6.3,3.4),new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}),x,.098,z).rotation.x=-Math.PI/2
   })
 }

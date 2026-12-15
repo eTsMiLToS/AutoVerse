@@ -1,3 +1,4 @@
+import {lounge} from './lounge.js'
 import * as T from './vendor/three.module.min.js'
 import {box,glow,material,mesh,texture} from './shapes.js'
 import {motorsport} from './motorsport.js'
@@ -88,6 +89,7 @@ export function buildHall(scene){
     box(scene,white,s*2.3,4.12,-13.5,.09,.08,Math.hypot(11,6)).rotation.x=Math.atan2(6,11)
     for(let i=0;i<=10;i++)box(scene,dark,s*2.3,.57+i*.6,-8-i*1.1,.07,1.14,.07)
   }
+  lounge(scene)
   motorsport(scene)
   return doors
 }
@@ -98,6 +100,9 @@ export function height(z){
 export function allowed(x,z,doors,cars,previous){
   if(Math.abs(x)>16.3||z>31.5||z< -31.4)return false
   if(Math.abs(z-27)<.4&&Math.abs(x)>doors[1].position.x-1.22)return false
+  if(Math.abs(z-23.1)<2.13&&Math.abs(Math.abs(x-7.7)-2.7)<.94)return false
+  if(Math.hypot(x-7.7,z-23.1)<1.32)return false
+  if(Math.hypot(Math.abs(x-7.7)-4,z-23.1)<.61)return false
   if(Math.abs(x+3.9)<2.92&&Math.abs(z-22)<1.1)return false
   if(z< -8&&z> -19.35&&Math.abs(x)>2.02){
     if(Math.abs(x)<2.65||z< -18.98||previous.z<=-19.35)return false

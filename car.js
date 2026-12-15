@@ -12,6 +12,8 @@ const weave=texture(ctx=>{
     for(let j=0;j<64;j++) ctx.fillRect(i*8,j*8+(i%2)*4,7,3)
 })
 const leather=material(0xffffff,.75,0,{map:weave})
+leather.name="seat"
+rim.name="rim"
 function wheel(parent,x,s,spokes){
   const z=s*.92
   mesh(parent,new T.TorusGeometry(.313,.092,14,48),rubber,x,.41,z)

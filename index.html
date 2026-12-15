@@ -10,9 +10,14 @@
 <dialog><h2>Reception</h2><p>Welcome to AutoVerse! The ten sports cars are straight ahead. Take the central stairs for the Formula cars, superbikes and balcony. I can also take you directly to a stop.</p><div id="stops"></div><button id="close">Close</button></dialog>
 <main>
 <small id="mode"></small>
+<small id="help" hidden>WASD · Move　 R / V · Height　 Drag · Look</small>
+<small id="status"></small>
 <h1></h1>
 <div id="actions" hidden>
 <div id="palette"></div>
+<label>Cabin <input type="color" id="leather"></label>
+<label>Wheels <input type="color" id="alloy"></label>
+<button id="wing">Spoiler</button>
 <button id="finish"></button>
 <button id="view"></button>
 <button id="seat">Switch seat · Q</button>
@@ -22,5 +27,6 @@
 <button id="inspect">E &nbsp; Inspect vehicle</button>
 </main>
 <footer>WASD &nbsp; Walk　 /　 Mouse drag &nbsp; Look　 /　 E &nbsp; Inspect</footer>
+<a id="credits" href="./credits.html" target="_blank" rel="noopener">Credits ↗</a>
 <script type="module" src="main.js"></script>
 </html>

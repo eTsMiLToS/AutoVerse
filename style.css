@@ -25,3 +25,32 @@ dialog h2{margin:0;font-size:30px;font-style:italic}
 #stops{display:grid;grid-template-columns:1fr 1fr;margin:18px 0}
 #stops button{text-align:left}
 #stops button:last-child,#stops button:first-child{color:#caff51;background:#303836}
+#credits{position:absolute;bottom:3.5%;right:4%;font:12px Arial;color:white;text-shadow:0 1px 5px black}
+#status{margin-left:14px;color:#ddd;letter-spacing:1px}
+#actions:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px;width:fit-content;background:#101419eb;border:1px solid #ffffff29;border-radius:20px;backdrop-filter:blur(16px);pointer-events:auto}
+#actions button{margin:2px;font-size:12px}
+#actions label{display:flex;align-items:center;gap:7px;padding:4px 10px;font:12px Arial}
+input[type=color]{width:28px;height:28px;border:none;padding:0;background:none;cursor:pointer}
+input::-webkit-color-swatch{border-radius:8px;border:1px solid #ffffff66}
+#actions #exit{background:#caff51;color:#13161b}
+#palette{margin:0}
+main:has(h1[hidden])~#credits{display:none}
+@media(max-width:1100px){#actions:not([hidden]){gap:1px;padding:4px}#actions button{padding:7px 9px}#actions #palette button{padding:9px}#actions label{padding:2px 6px}}
+/* A translucent instrument bar leaves the car and sight lines unobstructed. */
+body:has(#actions:not([hidden])) #credits{top:10%;bottom:auto}
+body:has(#actions:not([hidden])) main{bottom:4%}
+body:has(#actions:not([hidden])) footer{display:none}
+#help{margin-left:18px;letter-spacing:1px}
+#actions:not([hidden]){border-radius:16px;background:linear-gradient(115deg,#16191ff5,#080a0ddd);box-shadow:0 12px 40px #0005}
+#actions button:not(#exit):not(#palette button){border-radius:9px}
+#actions button:hover{color:#15191e}
+#actions label{font-weight:bold;cursor:pointer}
+#actions label input{border-radius:6px}
+#palette{background:none}
+#credits{padding:5px 10px;border-radius:10px;background:#16191eac;text-decoration:none}
+@media(min-width:1200px){
+  #palette:before{content:"PAINT";font:11px monospace;letter-spacing:1px;color:#ccc;margin:10px}
+  #actions label{border-left:1px solid #ffffff24}
+  #actions:not([hidden]){padding:10px}
+}
+@media(max-width:850px){#help{display:block;font:10px monospace;margin:3px 0}#help[hidden]{display:none}}

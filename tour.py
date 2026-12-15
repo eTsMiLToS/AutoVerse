@@ -1,5 +1,5 @@
 """Exercise the controls for every car in one browser session."""
-import os
+import os, tempfile
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
@@ -8,7 +8,7 @@ with sync_playwright() as pw:
     page = browser.new_page(viewport={"width": 640, "height": 360})
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.goto("http://localhost:8765")
+    page.goto("http://localhost:"+os.getenv("PORT","8765"))
     page.wait_for_selector("h1:text('Welcome')")
     names = page.evaluate("""() => {
       const byId = id => document.getElementById(id)
@@ -39,6 +39,12 @@ with sync_playwright() as pw:
         return name
       })
     }""")
+    page.evaluate("""()=>{document.querySelector("#guide").click();Array.from(document.querySelectorAll("#stops button")).find(b=>b.textContent==="Lounge").click()}""")
+    assert page.inner_text("h1")=="Lounge"
+    assert not page.is_visible("#help")
+    page.screenshot(path=os.path.join(tempfile.gettempdir(),"lounge.jpg"))
+    page.goto(page.locator("#credits").evaluate("a=>a.href"))
+    assert page.locator("article").count()==11
     assert not errors, errors
     print("PASS", names)
     browser.close()

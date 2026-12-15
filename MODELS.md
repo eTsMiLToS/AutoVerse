@@ -1,6 +1,6 @@
 # Sketchfab – Vorauswahl für AutoVerse
 
-Die Beschreibungen stammen von den jeweiligen Anbietern. Die Modelle sind als herunterladbar gelistet. Die Dateien sind nicht Teil des Projekts. Der Download verlangt eine Anmeldung. Keine Sitzposition oder Türanimation dieser externen Modelle wurde hier im Browser verifiziert.
+Die Beschreibungen stammen von den jeweiligen Anbietern. Die Modelle sind als herunterladbar gelistet. Diese 13 Dateien sind nicht Teil des Projekts. Die inzwischen eingebundenen Modelle sind in credits.html dokumentiert. Der Download verlangt eine Anmeldung. Keine Sitzposition oder Türanimation dieser externen Modelle wurde hier im Browser verifiziert.
 
 **Empfehlung** Zuerst GT Concept und SLS AMG testen. Beim Import in Blender die Türen einzeln drehen, Sitze zählen und die Normalen aus dem Innenraum prüfen. In glTF 2.0 mit Texturen exportieren und die Animationen in Three.js testen. Je Sitz eine Kameraposition auf Augenhöhe anlegen. Lizenz, Rechte an enthaltenen Assets und erforderliche Namensnennung vor Veröffentlichung prüfen.
 

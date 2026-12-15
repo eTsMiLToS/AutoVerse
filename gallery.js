@@ -12,12 +12,20 @@ export function gallery(scene,cars){
   },1024,512)
   env.mapping=T.EquirectangularReflectionMapping
   scene.environment=env
-  scene.environmentIntensity=1.35
-  scene.add(new T.HemisphereLight(0xfffaff,0x8290aa,1))
-  const sun=new T.DirectionalLight(0xffedd9,2.1)
-  sun.position.set(-5,9,4)
+  scene.environmentIntensity=1.08
+  scene.add(new T.HemisphereLight(0xfffaff,0x8290aa,.76))
+  const sun=new T.DirectionalLight(0xffedd9,1.85)
+  sun.position.set(-9,22,9)
+  sun.target.position.set(0,0,6)
+  scene.add(sun.target)
+  sun.castShadow=true
+  sun.shadow.mapSize.set(2048,2048)
+  Object.assign(sun.shadow.camera,{left:-24,right:24,top:26,bottom:-26,near:.1,far:60})
+  sun.shadow.camera.updateProjectionMatrix()
+  sun.shadow.normalBias=.018
+  sun.shadow.bias=-.0002
   scene.add(sun)
-  const wall=material(0x191d25), steel=material(0x333943,.38,.55)
+  const steel=material(0x333943,.38,.55)
   const strip=glow(0xf6faff), accent=glow(0xcaff51)
   const tiles=texture(ctx=>{
     ctx.fillStyle='#535864'
@@ -28,7 +36,7 @@ export function gallery(scene,cars){
   })
   tiles.wrapS=tiles.wrapT=T.RepeatWrapping
   tiles.repeat.set(17,32)
-  box(scene,material(0xffffff,.48,.28,{map:tiles}),0,-.06,0,34,.12,64)
+  box(scene,material(0xffffff,.48,.28,{map:tiles}),0,-.06,0,34,.12,64).receiveShadow=true
   const shadow=texture(ctx=>{
     const g=ctx.createRadialGradient(256,256,40,256,256,255)
     g.addColorStop(0,'#000e')
@@ -39,7 +47,7 @@ export function gallery(scene,cars){
   cars.forEach(({root,name},i)=>{
     const {x,z}=root.position
     const sign=texture(ctx=>{
-      ctx.fillStyle=['#243452','#44312d','#264441'][i]
+      ctx.fillStyle=['#243452','#44312d','#264441'][i%3]
       ctx.fillRect(0,0,1024,512)
       ctx.fillStyle='#ffffff14'
       for(let j=0;j<20;j++){
@@ -54,11 +62,11 @@ export function gallery(scene,cars){
       ctx.fillText(String(i+1).padStart(2,"0")+'   /   COLLECTION',70,178)
       ctx.fillStyle='white'
       ctx.font='italic bold 128px Arial'
-      ctx.fillText(name.toUpperCase(),60,320)
+      ctx.fillText(name.toUpperCase(),60,320,897)
     },1024,512)
     const panel=mesh(scene,new T.PlaneGeometry(7,3.5),new T.MeshBasicMaterial({map:sign}),Math.sign(x)*16.55,3,z)
     panel.rotation.y=-Math.sign(x)*Math.PI/2
-    mesh(scene,new T.CylinderGeometry(3.38,3.42,.09,96),steel,x,.045,z)
+    mesh(scene,new T.CylinderGeometry(3.38,3.42,.09,96),steel,x,.045,z).receiveShadow=true
     for(const y of [.093,7.6]){
       mesh(scene,new T.TorusGeometry(3.31,y>1?.067:.018,8,96),y>1?strip:accent,x,y,z).rotation.x=Math.PI/2
     }

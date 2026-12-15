@@ -1,0 +1,75 @@
+import * as T from './vendor/three.module.min.js'
+import {box,glow,material,mesh,texture} from './shapes.js'
+
+export function gallery(scene,cars){
+  // Synthetic studio lighting reflected in the metallic paint.
+  const env=texture((ctx,w,h)=>{
+    ctx.fillStyle='#444b58'
+    ctx.fillRect(0,0,w,h)
+    ctx.fillStyle='#ffffff'
+    for(let i=0;i<8;i++)ctx.fillRect(i*128,270,99,140)
+    ctx.fillRect(0,135,w,25)
+  },1024,512)
+  env.mapping=T.EquirectangularReflectionMapping
+  scene.environment=env
+  scene.environmentIntensity=1.35
+  scene.add(new T.HemisphereLight(0xfffaff,0x8290aa,1))
+  const sun=new T.DirectionalLight(0xffedd9,2.1)
+  sun.position.set(-5,9,4)
+  scene.add(sun)
+  const wall=material(0x191d25), steel=material(0x333943,.38,.55)
+  const strip=glow(0xf6faff), accent=glow(0xcaff51)
+  box(scene,wall,0,6,0,30,.2,18)
+  box(scene,wall,0,3,-9,30,6,.2)
+  box(scene,wall,0,3,9,30,6,.2)
+  for(const s of [-1,1]){
+    box(scene,steel,s*15,3,0,.2,6,18)
+    box(scene,strip,0,5.75,s*8.7,30,.06,.12)
+    box(scene,strip,0,.13,s*8.8,30,.04,.05)
+    for(let z=-8;z<=8;z++)box(scene,wall,s*14.75,3,z,.32,6,.16)
+  }
+  const tiles=texture(ctx=>{
+    ctx.fillStyle='#535864'
+    ctx.fillRect(0,0,512,512)
+    ctx.strokeStyle='#171a20'
+    ctx.lineWidth=4
+    ctx.strokeRect(0,0,512,512)
+  })
+  tiles.wrapS=tiles.wrapT=T.RepeatWrapping
+  tiles.repeat.set(15,9)
+  box(scene,material(0xffffff,.48,.28,{map:tiles}),0,-.06,0,30,.12,18)
+  const shadow=texture(ctx=>{
+    const g=ctx.createRadialGradient(256,256,40,256,256,255)
+    g.addColorStop(0,'#000e')
+    g.addColorStop(1,'#0000')
+    ctx.fillStyle=g
+    ctx.fillRect(0,0,512,512)
+  })
+  cars.forEach(({root,name},i)=>{
+    const x=root.position.x
+    const sign=texture(ctx=>{
+      ctx.fillStyle=['#243452','#44312d','#264441'][i]
+      ctx.fillRect(0,0,1024,512)
+      ctx.fillStyle='#ffffff14'
+      for(let j=0;j<20;j++){
+        ctx.beginPath()
+        ctx.ellipse(850,330,350+j*17,110+j*9,-.6,0,7)
+        ctx.strokeStyle="#ffffff22"
+        ctx.lineWidth=5
+        ctx.stroke()
+      }
+      ctx.fillStyle='#caff51'
+      ctx.font='bold 34px monospace'
+      ctx.fillText('0'+(i+1)+'   /   COLLECTION',70,178)
+      ctx.fillStyle='white'
+      ctx.font='italic bold 128px Arial'
+      ctx.fillText(name.toUpperCase(),60,320)
+    },1024,512)
+    mesh(scene,new T.PlaneGeometry(8,4),new T.MeshBasicMaterial({map:sign}),x,3,-8.84)
+    mesh(scene,new T.CylinderGeometry(3.38,3.42,.09,96),steel,x,.045,0)
+    for(const y of [.093,5.74]){
+      mesh(scene,new T.TorusGeometry(3.31,y>1?.067:.018,8,96),y>1?strip:accent,x,y,0).rotation.x=Math.PI/2
+    }
+    mesh(scene,new T.PlaneGeometry(6.3,3.4),new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}),x,.098,0).rotation.x=-Math.PI/2
+  })
+}
